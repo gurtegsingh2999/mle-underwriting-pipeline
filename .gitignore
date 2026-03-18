@@ -1,0 +1,27 @@
+# internal — do not share with candidates
+EVALUATION_RUBRIC.md
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# test/lint cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# pipeline output (regenerated on each run)
+output/
+
+# env
+.env
+*.env
+venv/
+.venv/
+
+# os junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,113 @@
+{
+  "total_merchants": 50,
+  "risk_band_counts": {
+    "low": 48,
+    "high": 2,
+    "medium": 0
+  },
+  "risk_band_volume": {
+    "low": 4248000.0,
+    "high": 134000.0
+  },
+  "risk_band_avg_dispute_rate": {
+    "low": 0.000683,
+    "high": 0.00244
+  },
+  "expected_high_risk_merchants": 3.7,
+  "total_monthly_volume": 4382000.0,
+  "total_expected_monthly_loss": 13525.56,
+  "expected_loss_rate": 0.003087,
+  "assumed_loss_rate": 0.05,
+  "top_10_risky_merchants": [
+    {
+      "merchant_id": "M002",
+      "name": "MedSpa Wellness Co",
+      "country": "United States",
+      "monthly_volume": 89000.0,
+      "dispute_rate": 0.002380952380952381,
+      "predicted_risk_proba": 0.7656968507581597,
+      "risk_band": "high"
+    },
+    {
+      "merchant_id": "M005",
+      "name": "LaseyAway Beauty",
+      "country": "United States",
+      "monthly_volume": 45000.0,
+      "dispute_rate": 0.0025,
+      "predicted_risk_proba": 0.6452784509251671,
+      "risk_band": "high"
+    },
+    {
+      "merchant_id": "M007",
+      "name": "Margaritaville Ventures",
+      "country": "United States",
+      "monthly_volume": 156000.0,
+      "dispute_rate": 0.0004878048780487805,
+      "predicted_risk_proba": 0.27457035847712435,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M022",
+      "name": "CycleWorks Sports",
+      "country": "Belgium",
+      "monthly_volume": 31000.0,
+      "dispute_rate": 0.0010869565217391304,
+      "predicted_risk_proba": 0.13473113259278063,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M049",
+      "name": "UrbanGardens Landscaping",
+      "country": "Slovakia",
+      "monthly_volume": 24000.0,
+      "dispute_rate": 0.0,
+      "predicted_risk_proba": 0.12313233708061387,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M033",
+      "name": "FitLife Studios",
+      "country": "Denmark",
+      "monthly_volume": 36000.0,
+      "dispute_rate": 0.0009523809523809524,
+      "predicted_risk_proba": 0.11822999324579653,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M032",
+      "name": "ChildCare Plus Ltd",
+      "country": "United Kingdom",
+      "monthly_volume": 49000.0,
+      "dispute_rate": 0.0,
+      "predicted_risk_proba": 0.10911106070131926,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M010",
+      "name": "PetCare Plus",
+      "country": "United Kingdom",
+      "monthly_volume": 52000.0,
+      "dispute_rate": 0.0012121212121212121,
+      "predicted_risk_proba": 0.10105722207111185,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M017",
+      "name": "HomeComfort HVAC",
+      "country": "United Kingdom",
+      "monthly_volume": 55000.0,
+      "dispute_rate": 0.0021164021164021165,
+      "predicted_risk_proba": 0.09719350288299854,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M030",
+      "name": "GardenGrow Ltd",
+      "country": "United Kingdom",
+      "monthly_volume": 38000.0,
+      "dispute_rate": 0.0009090909090909091,
+      "predicted_risk_proba": 0.0923585288008566,
+      "risk_band": "low"
+    }
+  ]
+}

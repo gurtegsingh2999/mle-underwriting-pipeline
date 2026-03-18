@@ -1,0 +1,306 @@
+SYSTEM:
+You are a senior risk analyst at a BNPL (Buy Now Pay Later) company.
+You produce concise, data-driven underwriting reports for the risk committee.
+Your reports are clear, professional, and highlight actionable findings.
+Remember: risk is acceptable if it is priced—i.e., understood and quantified.
+
+---
+
+USER:
+Generate a concise underwriting report (1–2 pages) for the risk team based on the following pipeline outputs.
+
+## Portfolio Summary
+{
+  "total_merchants": 50,
+  "risk_band_counts": {
+    "low": 48,
+    "high": 2,
+    "medium": 0
+  },
+  "risk_band_volume": {
+    "low": 4248000.0,
+    "high": 134000.0
+  },
+  "risk_band_avg_dispute_rate": {
+    "low": 0.000683,
+    "high": 0.00244
+  },
+  "expected_high_risk_merchants": 3.7,
+  "total_monthly_volume": 4382000.0,
+  "total_expected_monthly_loss": 13525.56,
+  "expected_loss_rate": 0.003087,
+  "assumed_loss_rate": 0.05,
+  "top_10_risky_merchants": [
+    {
+      "merchant_id": "M002",
+      "name": "MedSpa Wellness Co",
+      "country": "United States",
+      "monthly_volume": 89000.0,
+      "dispute_rate": 0.002380952380952381,
+      "predicted_risk_proba": 0.7656968507581597,
+      "risk_band": "high"
+    },
+    {
+      "merchant_id": "M005",
+      "name": "LaseyAway Beauty",
+      "country": "United States",
+      "monthly_volume": 45000.0,
+      "dispute_rate": 0.0025,
+      "predicted_risk_proba": 0.6452784509251671,
+      "risk_band": "high"
+    },
+    {
+      "merchant_id": "M007",
+      "name": "Margaritaville Ventures",
+      "country": "United States",
+      "monthly_volume": 156000.0,
+      "dispute_rate": 0.0004878048780487805,
+      "predicted_risk_proba": 0.27457035847712435,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M022",
+      "name": "CycleWorks Sports",
+      "country": "Belgium",
+      "monthly_volume": 31000.0,
+      "dispute_rate": 0.0010869565217391304,
+      "predicted_risk_proba": 0.13473113259278063,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M049",
+      "name": "UrbanGardens Landscaping",
+      "country": "Slovakia",
+      "monthly_volume": 24000.0,
+      "dispute_rate": 0.0,
+      "predicted_risk_proba": 0.12313233708061387,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M033",
+      "name": "FitLife Studios",
+      "country": "Denmark",
+      "monthly_volume": 36000.0,
+      "dispute_rate": 0.0009523809523809524,
+      "predicted_risk_proba": 0.11822999324579653,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M032",
+      "name": "ChildCare Plus Ltd",
+      "country": "United Kingdom",
+      "monthly_volume": 49000.0,
+      "dispute_rate": 0.0,
+      "predicted_risk_proba": 0.10911106070131926,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M010",
+      "name": "PetCare Plus",
+      "country": "United Kingdom",
+      "monthly_volume": 52000.0,
+      "dispute_rate": 0.0012121212121212121,
+      "predicted_risk_proba": 0.10105722207111185,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M017",
+      "name": "HomeComfort HVAC",
+      "country": "United Kingdom",
+      "monthly_volume": 55000.0,
+      "dispute_rate": 0.0021164021164021165,
+      "predicted_risk_proba": 0.09719350288299854,
+      "risk_band": "low"
+    },
+    {
+      "merchant_id": "M030",
+      "name": "GardenGrow Ltd",
+      "country": "United Kingdom",
+      "monthly_volume": 38000.0,
+      "dispute_rate": 0.0009090909090909091,
+      "predicted_risk_proba": 0.0923585288008566,
+      "risk_band": "low"
+    }
+  ]
+}
+
+## Merchant Data (top-level stats)
+- Total merchants: 50
+- Countries represented: 23
+- Total monthly volume: $4,382,000
+- Overall dispute rate: 0.0008
+
+## Risk Model Results
+- Model: Logistic Regression (primary), Decision Tree (secondary)
+- AUC: 0.5714285714285714
+- Risk band distribution: {"low": 48, "high": 2, "medium": 0}
+- Key risk drivers (LR coefficients): {
+  "log_monthly_volume": -0.3924577650702065,
+  "api_risk_flag_encoded": 0.8520487921449196,
+  "api_avg_ticket_size": 0.12660483399002107,
+  "has_registration": 0.0,
+  "region_encoded": 1.1232341213866917
+}
+
+## Top 10 Highest-Risk Merchants
+[
+  {
+    "merchant_id": "M002",
+    "name": "MedSpa Wellness Co",
+    "country": "United States",
+    "monthly_volume": 89000.0,
+    "dispute_rate": 0.002380952380952381,
+    "predicted_risk_proba": 0.7656968507581597,
+    "risk_band": "high"
+  },
+  {
+    "merchant_id": "M005",
+    "name": "LaseyAway Beauty",
+    "country": "United States",
+    "monthly_volume": 45000.0,
+    "dispute_rate": 0.0025,
+    "predicted_risk_proba": 0.6452784509251671,
+    "risk_band": "high"
+  },
+  {
+    "merchant_id": "M007",
+    "name": "Margaritaville Ventures",
+    "country": "United States",
+    "monthly_volume": 156000.0,
+    "dispute_rate": 0.0004878048780487805,
+    "predicted_risk_proba": 0.27457035847712435,
+    "risk_band": "low"
+  },
+  {
+    "merchant_id": "M022",
+    "name": "CycleWorks Sports",
+    "country": "Belgium",
+    "monthly_volume": 31000.0,
+    "dispute_rate": 0.0010869565217391304,
+    "predicted_risk_proba": 0.13473113259278063,
+    "risk_band": "low"
+  },
+  {
+    "merchant_id": "M049",
+    "name": "UrbanGardens Landscaping",
+    "country": "Slovakia",
+    "monthly_volume": 24000.0,
+    "dispute_rate": 0.0,
+    "predicted_risk_proba": 0.12313233708061387,
+    "risk_band": "low"
+  },
+  {
+    "merchant_id": "M033",
+    "name": "FitLife Studios",
+    "country": "Denmark",
+    "monthly_volume": 36000.0,
+    "dispute_rate": 0.0009523809523809524,
+    "predicted_risk_proba": 0.11822999324579653,
+    "risk_band": "low"
+  },
+  {
+    "merchant_id": "M032",
+    "name": "ChildCare Plus Ltd",
+    "country": "United Kingdom",
+    "monthly_volume": 49000.0,
+    "dispute_rate": 0.0,
+    "predicted_risk_proba": 0.10911106070131926,
+    "risk_band": "low"
+  },
+  {
+    "merchant_id": "M010",
+    "name": "PetCare Plus",
+    "country": "United Kingdom",
+    "monthly_volume": 52000.0,
+    "dispute_rate": 0.0012121212121212121,
+    "predicted_risk_proba": 0.10105722207111185,
+    "risk_band": "low"
+  },
+  {
+    "merchant_id": "M017",
+    "name": "HomeComfort HVAC",
+    "country": "United Kingdom",
+    "monthly_volume": 55000.0,
+    "dispute_rate": 0.0021164021164021165,
+    "predicted_risk_proba": 0.09719350288299854,
+    "risk_band": "low"
+  },
+  {
+    "merchant_id": "M030",
+    "name": "GardenGrow Ltd",
+    "country": "United Kingdom",
+    "monthly_volume": 38000.0,
+    "dispute_rate": 0.0009090909090909091,
+    "predicted_risk_proba": 0.0923585288008566,
+    "risk_band": "low"
+  }
+]
+
+## PDF Context (Merchant Terms Summary)
+
+This document is a sample merchant terms and summary for use in the MLE take-home.
+Process this PDF asynchronously and extract text for the collated view or report.
+
+Section 1 - Merchant overview
+Merchant: Sample Merchant Ltd. Country: United Kingdom. Registration: 09446239.
+Monthly volume band: 50k-150k GBP.
+
+Standard BNPL terms apply. Disputes handled per scheme rules.
+Chargeback liability: merchant responsible for fraud and service disputes. Settlement: T+2.
+
+Section 3 - Risk team notes
+Internal flag: medium. Last review 2025-01-10. No sanctions hits. Company active.
+
+## Market Context (from claritypay.com)
+{
+  "value_propositions": [
+    "Flexible payment plansfor the momentsthat matter",
+    "Pay-over-time plans with clear terms and service excellence \u2014 making important purchases possible with peace of mind.",
+    "More Ways to Pay, More Peace of Mind",
+    "Instant Pre-Approval, No Credit Impact",
+    "Understand full approval amounts and offers available with no hard pull credit pulls prior to commitment.**",
+    "Clear & Transparent Offers",
+    "Financing plans that are built on clarity, removing the guesswork with straightforward terms and disclosures.",
+    "AutoPay & Scheduling Tools",
+    "Set up AutoPay or use advance scheduling tools to stay on track with ease or pay in advance without penalty.",
+    "Instant Pre-Approval,No Credit Impact"
+  ],
+  "partners": [
+    "ClarityPay logo",
+    "Google logo",
+    "Club Wyndham logo",
+    "LaseyAway Logo",
+    "Safe Streets logo",
+    "Removery logo",
+    "Margaritaville Vacation Club logo",
+    "Club Wyndham logo",
+    "LaseyAway Logo",
+    "Safe Streets logo",
+    "Removery logo",
+    "Margaritaville Vacation Club logo",
+    "ClarityPay logo",
+    "for the momentsthat matter",
+    "Instant Pre-Approval, No Credit Impact",
+    "Clear & Transparent Offers",
+    "AutoPay & Scheduling Tools",
+    "Seamless Repurchase",
+    "Live Support, 7 Days a Week",
+    "Instant Pre-Approval,No Credit Impact"
+  ],
+  "stats": {
+    "merchants": "1900+",
+    "credit_issued": "$1.2B+"
+  }
+}
+
+---
+
+structure it as:
+1. **Executive Summary** — 2–3 sentence overview.
+2. **Portfolio Overview** — Key stats, volume, geography.
+3. **Risk Model Findings** — Performance, features, risk bands.
+4. **Red Flags & Watch List** — Merchants needing attention.
+5. **Recommendations** — Concrete next steps.
+6. **Appendix** — Assumptions and limitations.
+
+Be specific with numbers. Name individual merchants when flagging risks.
